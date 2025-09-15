@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header SIN HorizontalScrollView (lo maneja la Activity) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="#EEEEEE"
+    android:padding="12dp">
+
+    <!-- Orden: Título, Fecha apertura, Lugar, Técnico, Usuario -->
+    <TextView
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:text="TÍTULO"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:text="FECHA APERTURA"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:text="LUGAR"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:text="TÉCNICO"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:text="USUARIO"
+        android:textStyle="bold" />
+</LinearLayout>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">soporte-ti-app</string>
+
+    <!-- Drawer -->
+    <string name="nav_open">Abrir navegación</string>
+    <string name="nav_close">Cerrar navegación</string>
+
+    <!-- Ticket detail -->
+    <string name="title_ticket">Título del ticket</string>
+    <string name="meta_state_priority_date">estado / prioridad / fecha</string>
+    <string name="requester_label">Solicitante</string>
+    <string name="assignee_label">Asignado a</string>
+    <string name="solution_label">Solución</string>
+
+    <!-- Acciones -->
+    <string name="solution_hint">Escribe la solución…</string>
+    <string name="resolve_save">Guardar solución</string>
+    <string name="approve_close">Aprobar (cerrar)</string>
+
+    <!-- Menú -->
+    <string name="logout">Cerrar sesión</string>
+</resources>

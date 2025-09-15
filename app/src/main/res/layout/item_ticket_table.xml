@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:id="@+id/rowRoot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:clickable="false"
+        android:focusable="false">
+
+        <!-- ID -->
+        <TextView
+            android:id="@+id/cId"
+            android:layout_width="72dp"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:focusable="false" />
+
+        <!-- Título (link) -->
+        <TextView
+            android:id="@+id/cTitle"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless" />
+
+        <!-- Fecha apertura -->
+        <TextView
+            android:id="@+id/cCreated"
+            android:layout_width="170dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:focusable="false" />
+
+        <!-- Lugar -->
+        <TextView
+            android:id="@+id/cPlace"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:focusable="false" />
+
+        <!-- Técnico -->
+        <TextView
+            android:id="@+id/cTech"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:focusable="false" />
+
+        <!-- Usuario -->
+        <TextView
+            android:id="@+id/cUser"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:focusable="false" />
+
+    </LinearLayout>
+</HorizontalScrollView>
