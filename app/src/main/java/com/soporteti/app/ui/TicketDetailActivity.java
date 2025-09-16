@@ -2,16 +2,14 @@ package com.soporteti.app.ui;
 
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -24,7 +22,6 @@ import com.soporteti.app.dto.VerifyRequest;
 import com.soporteti.app.net.ApiClient;
 import com.soporteti.app.net.ApiService;
 import com.soporteti.app.util.RoleStore;
-import com.soporteti.app.util.TokenStore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +30,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TicketDetailActivity extends AppCompatActivity {
+public class TicketDetailActivity extends BaseMenuActivity {
 
     private Spinner spRequester;
     private Spinner spAssignee;
@@ -41,6 +38,12 @@ public class TicketDetailActivity extends AppCompatActivity {
     private MaterialButton btnSaveSolution;
     private MaterialButton btnApprove;
     private View progress;
+
+    // Cabecera
+    private TextView tvDate;
+    private TextView tvTitle;
+    private TextView tvLocation;
+    private TextView tvStatus;   // <-- NUEVO
 
     private long ticketId;
     private TicketDetail current;
@@ -60,17 +63,29 @@ public class TicketDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ticket_detail);
 
-        // Toolbar + título
+        // Toolbar + título (hereda el menú de BaseMenuActivity)
         MaterialToolbar tb = findViewById(R.id.toolbar);
         if (tb != null) {
             setSupportActionBar(tb);
-            getSupportActionBar().setTitle("Detalle del ticket");
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setTitle("Edición de ticket");
+            }
         }
 
         role = RoleStore.get(this); // ADMIN | TECH | USER
 
         ticketId = getIntent().getLongExtra("id", -1L);
-        if (ticketId <= 0) { Toast.makeText(this, "id inválido", Toast.LENGTH_SHORT).show(); finish(); return; }
+        if (ticketId <= 0) {
+            Toast.makeText(this, "id inválido", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        // ======== Views ========
+        tvDate     = findViewById(R.id.tvDate);
+        tvTitle    = findViewById(R.id.tvTitle);
+        tvLocation = findViewById(R.id.tvLocation);
+        tvStatus   = findViewById(R.id.tvStatus); // <-- NUEVO
 
         spRequester = findViewById(R.id.spRequester);
         spAssignee  = findViewById(R.id.spAssignee);
@@ -96,25 +111,6 @@ public class TicketDetailActivity extends AppCompatActivity {
             loadedUsers = true;
             loadedTechs = true;
         }
-    }
-
-    // ===== MENÚ (logout en toolbar) =====
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.toolbar_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_logout) {
-            TokenStore.clear(this);
-            RoleStore.clear(this);
-            startActivity(new android.content.Intent(this, LoginActivity.class)
-                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK));
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private boolean isAdmin(){ return "ADMIN".equalsIgnoreCase(role); }
@@ -203,6 +199,13 @@ public class TicketDetailActivity extends AppCompatActivity {
     private void bindTicket(TicketDetail t) {
         if (t == null) return;
 
+        // Cabecera
+        String rawDate = firstNonEmpty(t.created_at, t.createdAt, t.updated_at, t.updatedAt);
+        if (tvDate != null)     tvDate.setText(formatDateShort(rawDate, "—"));
+        if (tvTitle != null)    tvTitle.setText(t.displayTitle().isEmpty() ? "—" : t.displayTitle());
+        if (tvLocation != null) tvLocation.setText(isEmpty(t.location) ? "—" : t.location);
+        if (tvStatus != null)   tvStatus.setText(toSpanishStatus(t.status)); // <-- NUEVO
+
         boolean isResolved = "RESOLVED".equalsIgnoreCase(safe(t.status));
         boolean isClosed   = "CLOSED".equalsIgnoreCase(safe(t.status));
 
@@ -219,6 +222,17 @@ public class TicketDetailActivity extends AppCompatActivity {
         btnApprove.setVisibility(isAdmin() && isResolved && !isClosed ? View.VISIBLE : View.GONE);
 
         etSolution.setText(extractSolution(t));
+    }
+
+    private CharSequence toSpanishStatus(String status){
+        if (status == null) return "—";
+        switch (status.toUpperCase()) {
+            case "NEW":          return "Nuevo";
+            case "IN_PROGRESS":  return "En progreso";
+            case "RESOLVED":     return "Resuelto";
+            case "CLOSED":       return "Cerrado";
+            default:             return status;
+        }
     }
 
     private void tryBindSpinners() {
@@ -334,5 +348,27 @@ public class TicketDetailActivity extends AppCompatActivity {
             names.add(n == null ? "-" : n);
         }
         return names;
+    }
+
+    // ---- helpers adicionales para fecha ----
+    private static boolean isEmpty(String s){ return s == null || s.trim().isEmpty(); }
+
+    private static String firstNonEmpty(String... arr){
+        if (arr == null) return null;
+        for (String s : arr) if (!isEmpty(s)) return s;
+        return null;
+    }
+
+    private String formatDateShort(String iso, String fallback){
+        try {
+            if (isEmpty(iso)) return fallback;
+            // esperado: 2025-09-14T16:30:00
+            String s = iso.replace('T',' ');
+            // “YYYY-MM-DD HH:MM”
+            if (s.length() >= 16) s = s.substring(0,16);
+            return s;
+        } catch (Exception e) {
+            return fallback;
+        }
     }
 }

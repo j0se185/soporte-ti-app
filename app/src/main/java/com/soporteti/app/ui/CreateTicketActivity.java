@@ -32,7 +32,7 @@ import retrofit2.Response;
 
 public class CreateTicketActivity extends AppCompatActivity {
 
-    private EditText etTitle, etDescription;
+    private EditText etTitle, etLocation, etDescription; // <-- NUEVO etLocation
     private Spinner spPriority, spAssignee;
     private MaterialButton btnCreate;
 
@@ -50,6 +50,7 @@ public class CreateTicketActivity extends AppCompatActivity {
         }
 
         etTitle       = findViewById(R.id.etTitle);
+        etLocation    = findViewById(R.id.etLocation);   // <-- NUEVO
         etDescription = findViewById(R.id.etDescription);
         spPriority    = findViewById(R.id.spPriority);
         spAssignee    = findViewById(R.id.spAssignee);
@@ -108,6 +109,7 @@ public class CreateTicketActivity extends AppCompatActivity {
         }
 
         String title = etTitle.getText().toString().trim();
+        String loc   = etLocation.getText().toString().trim();   // <-- NUEVO
         String desc  = etDescription.getText().toString().trim();
         String prio  = (String) spPriority.getSelectedItem();
 
@@ -120,6 +122,7 @@ public class CreateTicketActivity extends AppCompatActivity {
         body.title = title;
         body.description = desc;
         body.priority = prio;
+        body.location = loc.isEmpty() ? null : loc; // <-- NUEVO: manda "location" al backend
 
         int pos = spAssignee.getSelectedItemPosition();
         if (pos <= 0) {

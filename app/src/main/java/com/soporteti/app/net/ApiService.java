@@ -23,16 +23,12 @@ import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface ApiService {
-
-    // ---------- AUTH ----------
     @POST("login")
     Call<LoginResponse> login(@Body LoginRequest body);
 
-    // ---------- TICKETS ----------
     @GET("tickets")
     Call<List<TicketSummary>> listTickets(@Query("trash") boolean trash);
 
-    // Lista del técnico autenticado (según tu backend actual: /api/tech/tickets)
     @GET("tech/tickets")
     Call<List<TicketSummary>> myAssigned(
             @Query("status") String status,
@@ -50,18 +46,15 @@ public interface ApiService {
     @POST("tickets/{id}/resolve")
     Call<TicketDetail> resolve(@Path("id") long id, @Body AddCommentRequest body);
 
-    // Papelera / Restaurar (tu backend los expone como PUT)
     @PUT("tickets/{id}/trash")
     Call<Void> trash(@Path("id") long id);
 
     @PUT("tickets/{id}/restore")
     Call<Void> restore(@Path("id") long id);
 
-    // Verificar (aprobar / no aprobar) — NUEVO
     @POST("tickets/{id}/verify")
     Call<TicketDetail> verify(@Path("id") long id, @Body VerifyRequest body);
 
-    // ---------- ADMIN / USERS ----------
     @GET("admin/users")
     Call<List<ApiUser>> adminListUsers(@Query("q") String q);
 

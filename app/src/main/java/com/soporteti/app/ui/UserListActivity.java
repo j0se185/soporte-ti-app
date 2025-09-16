@@ -7,7 +7,6 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -19,8 +18,6 @@ import com.soporteti.app.R;
 import com.soporteti.app.dto.ApiUser;
 import com.soporteti.app.net.ApiClient;
 import com.soporteti.app.net.ApiService;
-import com.soporteti.app.util.RoleStore;
-import com.soporteti.app.util.TokenStore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +26,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class UserListActivity extends AppCompatActivity {
+public class UserListActivity extends BaseMenuActivity {
 
     private View progress;
     private UserAdapter adapter;
@@ -40,20 +37,12 @@ public class UserListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_list);
 
-        // Toolbar + menú logout
+        // Toolbar (hereda menú desde BaseMenuActivity)
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_logout) {
-                TokenStore.clear(this);
-                RoleStore.clear(this);
-                Intent i = new Intent(this, LoginActivity.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(i);
-                return true;
-            }
-            return false;
-        });
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Usuarios");
+        }
 
         // Drawer + navegación
         drawer = findViewById(R.id.drawer);

@@ -29,6 +29,15 @@
                 android:hint="título"
                 android:singleLine="true" />
 
+            <!-- NUEVO: LUGAR -->
+            <EditText
+                android:id="@+id/etLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="lugar"
+                android:singleLine="true" />
+
             <EditText
                 android:id="@+id/etDescription"
                 android:layout_width="match_parent"

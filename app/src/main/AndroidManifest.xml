@@ -2,17 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.soporteti.app">
 
-    <!-- Internet para la API -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
         android:label="tickets"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+        android:theme="@style/Theme.Soportetiapp"
         android:usesCleartextTraffic="true">
 
-        <!-- Activity inicial -->
         <activity
             android:name=".ui.LoginActivity"
             android:exported="true">
@@ -22,35 +20,11 @@
             </intent-filter>
         </activity>
 
-        <!-- Lista -->
-        <activity
-            android:name=".ui.TicketListActivity"
-            android:exported="false" />
-
-        <!-- Crear ticket -->
-        <activity
-            android:name=".ui.CreateTicketActivity"
-            android:exported="false" />
-
-        <!-- Detalle ticket -->
-        <activity
-            android:name=".ui.TicketDetailActivity"
-            android:exported="false" />
-
-        <!-- Usuarios (lista y creación) -->
-        <activity
-            android:name=".ui.UserListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.CreateUserActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.UserDetailActivity"
-            android:exported="false" />
-
-
+        <activity android:name=".ui.TicketListActivity" android:exported="false" />
+        <activity android:name=".ui.CreateTicketActivity" android:exported="false" />
+        <activity android:name=".ui.TicketDetailActivity" android:exported="false" />
+        <activity android:name=".ui.UserListActivity" android:exported="false" />
+        <activity android:name=".ui.CreateUserActivity" android:exported="false" />
+        <activity android:name=".ui.UserDetailActivity" android:exported="false" />
     </application>
-
 </manifest>
-

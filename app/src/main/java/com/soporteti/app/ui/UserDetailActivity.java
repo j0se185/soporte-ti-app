@@ -3,8 +3,6 @@ package com.soporteti.app.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -12,7 +10,6 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -22,14 +19,12 @@ import com.soporteti.app.dto.SetPasswordRequest;
 import com.soporteti.app.dto.UpdateUserRequest;
 import com.soporteti.app.net.ApiClient;
 import com.soporteti.app.net.ApiService;
-import com.soporteti.app.util.RoleStore;
-import com.soporteti.app.util.TokenStore;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class UserDetailActivity extends AppCompatActivity {
+public class UserDetailActivity extends BaseMenuActivity {
 
     private View progress;
     private EditText etUsername, etFirstName, etLastName, etNewPass;
@@ -45,11 +40,17 @@ public class UserDetailActivity extends AppCompatActivity {
         MaterialToolbar tb = findViewById(R.id.toolbar);
         if (tb != null) {
             setSupportActionBar(tb);
-            getSupportActionBar().setTitle("Editar usuario");
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setTitle("Editar usuario");
+            }
         }
 
         userId = getIntent().getLongExtra("id", -1L);
-        if (userId <= 0) { Toast.makeText(this, "id inválido", Toast.LENGTH_SHORT).show(); finish(); return; }
+        if (userId <= 0) {
+            Toast.makeText(this, "id inválido", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         progress = findViewById(R.id.progress);
         etUsername = findViewById(R.id.etUsername);
@@ -67,22 +68,6 @@ public class UserDetailActivity extends AppCompatActivity {
         btnChangePass.setOnClickListener(v -> doChangePass());
 
         loadDetail();
-    }
-
-    // menú logout
-    @Override public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.toolbar_main, menu);
-        return true;
-    }
-    @Override public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_logout) {
-            TokenStore.clear(this);
-            RoleStore.clear(this);
-            startActivity(new Intent(this, LoginActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private void setLoading(boolean b){

@@ -7,7 +7,6 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -21,7 +20,6 @@ import com.soporteti.app.dto.TicketSummary;
 import com.soporteti.app.net.ApiClient;
 import com.soporteti.app.net.ApiService;
 import com.soporteti.app.util.RoleStore;
-import com.soporteti.app.util.TokenStore;
 
 import java.util.List;
 
@@ -29,37 +27,24 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class TicketListActivity extends AppCompatActivity {
+public class TicketListActivity extends BaseMenuActivity {
 
     private TicketTableAdapter adapter;
     private DrawerLayout drawer;
     private String role = "USER";
     private boolean showTrash = false;
+    private MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ticket_list);
 
-        role = RoleStore.get(this);  // ADMIN | TECH | USER
+        role = RoleStore.get(this);
 
-        // Toolbar
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        // 👇 Manejo directo del click de menú (porque lo definimos en XML con app:menu)
-        toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_logout) {
-                TokenStore.clear(this);
-                RoleStore.clear(this);
-                Intent i = new Intent(this, LoginActivity.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(i);
-                return true;
-            }
-            return false;
-        });
 
-        // Drawer + hamburguesa
         drawer = findViewById(R.id.drawer);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawer, toolbar,
@@ -79,7 +64,6 @@ public class TicketListActivity extends AppCompatActivity {
             return false;
         });
 
-        // Recycler (tabla)
         RecyclerView rv = findViewById(R.id.rvTickets);
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new TicketTableAdapter(item -> {
@@ -89,7 +73,6 @@ public class TicketListActivity extends AppCompatActivity {
         }, item -> Toast.makeText(this, "Seleccionado ID " + item.id, Toast.LENGTH_SHORT).show());
         rv.setAdapter(adapter);
 
-        // FAB crear (solo ADMIN)
         boolean isAdmin = "ADMIN".equalsIgnoreCase(role);
         View fab = findViewById(R.id.fabAdd);
         fab.setOnClickListener(v -> startActivity(new Intent(this, CreateTicketActivity.class)));
@@ -97,7 +80,6 @@ public class TicketListActivity extends AppCompatActivity {
         fab.setScaleY(isAdmin ? 1f : 0f);
         fab.setEnabled(isAdmin);
 
-        // Switch Papelera
         SwitchCompat swTrash = findViewById(R.id.swTrash);
         swTrash.setShowText(false);
         swTrash.setTextOn("");
@@ -108,7 +90,6 @@ public class TicketListActivity extends AppCompatActivity {
             loadTickets();
         });
 
-        // Botón Acciones
         MaterialButton btnActions = findViewById(R.id.btnActions);
         btnActions.setOnClickListener(v -> doAction());
     }
